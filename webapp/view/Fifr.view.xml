@@ -1,0 +1,133 @@
+<mvc:View
+  controllerName="pbiot.kpi.controller.Fifr"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core"
+  height="100%"
+>
+  <Page showHeader="false" enableScrolling="true" class="pbiotContentPage">
+    <content>
+      <VBox class="pbiotPageContent">
+        <Text
+          text="{= ${view>/audienceLabel} + ' · FIFR' }"
+          class="pbiotPageKicker"
+        />
+        <Text
+          text="{= ${view>/verifiedMonths} + ' месяцев 2026 · сравнение с тем же периодом 2025. В знаменателе — отработанные часы, в числителе — смертельные.' }"
+          class="pbiotPageCaption"
+        />
+
+        <VBox binding="{view>/heroCards}" class="pbiotKpiSection">
+          <core:Fragment
+            fragmentName="pbiot.kpi.view.fragment.KpiGrid"
+            type="XML"
+          />
+        </VBox>
+
+        <VBox visible="{view>/showInsight}" class="pbiotInfoCard">
+          <Text text="{view>/insightText}" class="pbiotInfoCardText" />
+        </VBox>
+
+        <VBox class="pbiotInfoCard pbiotChartCard">
+          <Title text="{i18n>fifrChartTitle}" level="H3" class="pbiotInfoCardTitle" />
+          <core:Fragment
+            fragmentName="pbiot.kpi.view.fragment.RateChartBlock"
+            type="XML"
+          />
+        </VBox>
+
+        <VBox class="pbiotTableCard">
+          <Table
+            id="fifrTable"
+            items="{view>/tableRows}"
+            fixedLayout="false"
+            showSeparators="None"
+            class="pbiotCompareTable"
+          >
+            <columns>
+              <Column width="30%" hAlign="Begin">
+                <Text text="{i18n>fifrColYear}" class="pbiotTableHeadText" />
+              </Column>
+              <Column hAlign="End">
+                <Text text="{i18n>fifrColFatal}" class="pbiotTableHeadText" />
+              </Column>
+              <Column hAlign="End">
+                <Text text="{i18n>fifrColFifr}" class="pbiotTableHeadText" />
+              </Column>
+              <Column hAlign="End">
+                <Text text="{i18n>fifrColLtifr}" class="pbiotTableHeadText" />
+              </Column>
+            </columns>
+            <items>
+              <ColumnListItem
+                type="Active"
+                press=".onFifrYearRowPress"
+                class="pbiotCountRow"
+              >
+                <customData>
+                  <core:CustomData
+                    key="selected"
+                    value="{path: 'view>selected', formatter: '.formatter.formatSelectedFlag'}"
+                    writeToDom="true"
+                  />
+                </customData>
+                <cells>
+                  <Text text="{view>tableLabel}" class="pbiotCountTitle" />
+                  <Text
+                    text="{path: 'view>fatal', formatter: '.formatter.formatInt'}"
+                    class="pbiotCountNow"
+                  />
+                  <Text
+                    text="{path: 'view>fifr', formatter: '.formatter.formatRate'}"
+                    class="pbiotCountPrior"
+                  />
+                  <Text
+                    text="{path: 'view>ltifr', formatter: '.formatter.formatRate'}"
+                    class="pbiotCountPrior"
+                  />
+                </cells>
+              </ColumnListItem>
+            </items>
+          </Table>
+        </VBox>
+
+        <Text
+          text="{= 'Сверху — текущие ' + ${view>/verifiedMonths} + ' месяцев, дальше календарные годы. Нажмите строку или столбец — смертельные этого года ниже.' }"
+          class="pbiotTableNote pbiotTableNoteSecond"
+        />
+
+        <VBox visible="{view>/showHoursCard}" class="pbiotInfoCard">
+          <Title
+            text="{= 'ФЧЧ за ' + ${view>/verifiedMonths} + ' месяцев' }"
+            level="H3"
+            class="pbiotInfoCardTitle"
+          />
+          <VBox items="{view>/hoursLines}" class="pbiotHoursList">
+            <Text
+              text="{parts: ['view>year', 'view>hoursMln'], formatter: '.formatter.formatHoursLine'}"
+              class="pbiotInfoCardText"
+            />
+          </VBox>
+          <Text
+            visible="{view>/showHoursDenominatorHint}"
+            text="{i18n>fifrHoursHint}"
+            class="pbiotStatHint pbiotInfoCardTextSpaced"
+          />
+        </VBox>
+
+        <HBox justifyContent="SpaceBetween" alignItems="Center" class="pbiotSectionHead">
+          <Title
+            text="{= 'Смертельные · ' + ${view>/selectedYearLabel} }"
+            level="H3"
+            class="pbiotSectionTitle"
+          />
+        </HBox>
+
+        <core:Fragment
+          fragmentName="pbiot.kpi.view.fragment.IncidentListSection"
+          type="XML"
+        />
+      </VBox>
+    </content>
+  </Page>
+</mvc:View>

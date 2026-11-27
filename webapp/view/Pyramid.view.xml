@@ -1,0 +1,61 @@
+<mvc:View
+  controllerName="pbiot.kpi.controller.Pyramid"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core"
+  xmlns:ctrl="pbiot.kpi.control"
+  height="100%"
+>
+  <Page showHeader="false" enableScrolling="true" class="pbiotContentPage">
+    <content>
+      <VBox class="pbiotPageContent">
+        <Text
+          text="{= ${view>/audienceLabel} + ' · пирамида Хайнриха' }"
+          class="pbiotPageKicker"
+        />
+        <Text
+          text="{path: 'view>/kFactor', formatter: '.formatter.formatPyramidCaption'}"
+          class="pbiotPageCaption"
+        />
+
+        <core:Fragment
+          fragmentName="pbiot.kpi.view.fragment.OperationalWarning"
+          type="XML"
+        />
+
+        <ctrl:HeinrichPyramid
+          id="factPyramid"
+          title="{i18n>pyramidFactTitle}"
+          tiers="{view>/factTiers}"
+          showContour="true"
+          interactive="true"
+          selectedTier="{view>/selectedFilter}"
+          selectTier=".onSelectPyramidTier"
+        />
+
+        <ctrl:HeinrichPyramid
+          id="benchmarkPyramid"
+          title="{path: 'view>/kFactor', formatter: '.formatter.formatPyramidBenchmarkTitle'}"
+          tiers="{view>/benchmarkTiers}"
+          showContour="false"
+          interactive="false"
+        />
+
+        <VBox class="pbiotQuoteCard">
+          <Text text="{view>/quotes/0}" class="pbiotQuoteText" />
+          <Text text="{view>/quotes/1}" class="pbiotQuoteText pbiotQuoteTextSpaced" />
+        </VBox>
+
+        <core:Fragment
+          fragmentName="pbiot.kpi.view.fragment.SectionHeader"
+          type="XML"
+        />
+
+        <core:Fragment
+          fragmentName="pbiot.kpi.view.fragment.IncidentListSection"
+          type="XML"
+        />
+      </VBox>
+    </content>
+  </Page>
+</mvc:View>

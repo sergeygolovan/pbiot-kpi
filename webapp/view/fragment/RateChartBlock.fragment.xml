@@ -1,0 +1,46 @@
+<core:FragmentDefinition
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core"
+  xmlns:viz="sap.viz.ui5.controls"
+  xmlns:viz.data="sap.viz.ui5.data"
+  xmlns:viz.feeds="sap.viz.ui5.controls.common.feeds"
+>
+  <viz:VizFrame
+    id="rateVizFrame"
+    vizType="column"
+    width="100%"
+    height="196px"
+    uiConfig="{applicationSet: 'fiori'}"
+    selectData=".onRateChartSelect"
+    class="pbiotVizFrame"
+  >
+    <viz:dataset>
+      <viz.data:FlattenedDataset data="{chart>/points}">
+        <viz.data:dimensions>
+          <viz.data:DimensionDefinition
+            name="Период"
+            value="{chart>axisLabel}"
+          />
+        </viz.data:dimensions>
+        <viz.data:measures>
+          <viz.data:MeasureDefinition
+            name="Значение"
+            value="{chart>value}"
+          />
+        </viz.data:measures>
+      </viz.data:FlattenedDataset>
+    </viz:dataset>
+    <viz:feeds>
+      <viz.feeds:FeedItem
+        uid="valueAxis"
+        type="Measure"
+        values="Значение"
+      />
+      <viz.feeds:FeedItem
+        uid="categoryAxis"
+        type="Dimension"
+        values="Период"
+      />
+    </viz:feeds>
+  </viz:VizFrame>
+</core:FragmentDefinition>

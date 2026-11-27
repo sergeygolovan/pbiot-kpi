@@ -1,0 +1,133 @@
+<mvc:View
+  controllerName="pbiot.kpi.controller.Summary"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core"
+  height="100%"
+>
+  <Page showHeader="false" enableScrolling="true" class="pbiotContentPage">
+    <content>
+      <VBox class="pbiotPageContent">
+        <Text
+          text="{parts: ['view>/audienceLabel', 'view>/periodLabel'], formatter: '.formatter.formatKicker'}"
+          class="pbiotPageKicker"
+        />
+        <Text text="{view>/periodRange}" class="pbiotPageCaption" />
+
+        <core:Fragment
+          fragmentName="pbiot.kpi.view.fragment.OperationalWarning"
+          type="XML"
+        />
+
+        <VBox binding="{view>/heroCards}" class="pbiotKpiSection">
+          <core:Fragment
+            fragmentName="pbiot.kpi.view.fragment.KpiGrid"
+            type="XML"
+          />
+        </VBox>
+
+        <VBox
+          visible="{view>/showRateCards}"
+          binding="{view>/rateCards}"
+          class="pbiotKpiSection"
+        >
+          <core:Fragment
+            fragmentName="pbiot.kpi.view.fragment.KpiGrid"
+            type="XML"
+          />
+        </VBox>
+
+        <VBox class="pbiotTableCard">
+          <Table
+            id="summaryTable"
+            items="{view>/rows}"
+            fixedLayout="false"
+            showSeparators="None"
+            class="pbiotCompareTable"
+          >
+            <columns>
+              <Column width="31%" hAlign="Begin">
+                <Text text="{i18n>summaryColCategory}" wrapping="false" class="pbiotTableHeadText" />
+              </Column>
+              <Column hAlign="End">
+                <Text text="{i18n>summaryColNow}" wrapping="false" class="pbiotTableHeadText" />
+              </Column>
+              <Column visible="{view>/showComparison}" hAlign="End">
+                <Text text="2025" wrapping="false" class="pbiotTableHeadText" />
+              </Column>
+              <Column visible="{view>/showComparison}" hAlign="End">
+                <Text text="2024" wrapping="false" class="pbiotTableHeadText" />
+              </Column>
+              <Column visible="{view>/showComparison}" hAlign="End">
+                <Text text="2023" wrapping="false" class="pbiotTableHeadText" />
+              </Column>
+              <Column visible="{view>/showComparison}" hAlign="End">
+                <Text text="{i18n>summaryColAvg}" wrapping="false" class="pbiotTableHeadText" />
+              </Column>
+            </columns>
+            <items>
+              <ColumnListItem
+                type="Active"
+                press=".onSummaryRowPress"
+                class="pbiotCountRow"
+              >
+                <customData>
+                  <core:CustomData
+                    key="row-kind"
+                    value="{path: 'view>isTotal', formatter: '.formatter.formatRowKind'}"
+                    writeToDom="true"
+                  />
+                  <core:CustomData
+                    key="selected"
+                    value="{path: 'view>selected', formatter: '.formatter.formatSelectedFlag'}"
+                    writeToDom="true"
+                  />
+                </customData>
+                <cells>
+                  <Text text="{view>title}" class="pbiotCountTitle" />
+                  <Text
+                    text="{path: 'view>now', formatter: '.formatter.formatInt'}"
+                    class="pbiotCountNow"
+                  />
+                  <Text
+                    text="{path: 'view>y2025', formatter: '.formatter.formatInt'}"
+                    class="pbiotCountPrior"
+                  />
+                  <Text
+                    text="{path: 'view>y2024', formatter: '.formatter.formatInt'}"
+                    class="pbiotCountPrior"
+                  />
+                  <Text
+                    text="{path: 'view>y2023', formatter: '.formatter.formatInt'}"
+                    class="pbiotCountPrior"
+                  />
+                  <Text
+                    text="{path: 'view>avg', formatter: '.formatter.formatInt'}"
+                    class="pbiotCountPrior"
+                  />
+                </cells>
+              </ColumnListItem>
+            </items>
+          </Table>
+        </VBox>
+
+        <Text text="{i18n>summaryNoteBase}" class="pbiotTableNote" />
+        <Text
+          visible="{view>/showComparison}"
+          text="{parts: ['view>/period', 'view>/verifiedMonths'], formatter: '.formatter.formatSummaryCompareNote'}"
+          class="pbiotTableNote pbiotTableNoteSecond"
+        />
+
+        <core:Fragment
+          fragmentName="pbiot.kpi.view.fragment.SectionHeader"
+          type="XML"
+        />
+
+        <core:Fragment
+          fragmentName="pbiot.kpi.view.fragment.IncidentListSection"
+          type="XML"
+        />
+      </VBox>
+    </content>
+  </Page>
+</mvc:View>

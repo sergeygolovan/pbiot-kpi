@@ -1,0 +1,115 @@
+<mvc:View
+  controllerName="pbiot.kpi.controller.App"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  displayBlock="true"
+  height="100%"
+>
+  <Page
+    id="shellPage"
+    showHeader="false"
+    enableScrolling="false"
+    class="pbiotShellPage"
+  >
+    <content>
+      <VBox height="100%" class="pbiotShellInner">
+        <VBox class="pbiotHeader">
+          <Title
+            text="{i18n>appTitle}"
+            level="H1"
+            class="pbiotHeaderTitle"
+          />
+          <Text
+            text="{path: 'app>/updatedAtLabel', formatter: '.formatter.formatHeaderSubtitle'}"
+            class="pbiotHeaderMeta"
+          />
+
+          <SegmentedButton
+            id="audienceSwitch"
+            selectedKey="{app>/audience}"
+            selectionChange=".onAudienceChange"
+            class="pbiotSegmentRow"
+          >
+            <items>
+              <SegmentedButtonItem
+                key="company"
+                text="{i18n>audienceCompany}"
+              />
+              <SegmentedButtonItem
+                key="contractors"
+                text="{i18n>audienceContractors}"
+              />
+            </items>
+          </SegmentedButton>
+
+          <SegmentedButton
+            id="periodSwitch"
+            visible="{app>/showPeriodRow}"
+            selectedKey="{app>/period}"
+            selectionChange=".onPeriodChange"
+            class="pbiotSegmentRow pbiotPeriodRow"
+          >
+            <items>
+              <SegmentedButtonItem
+                key="day"
+                text="{i18n>periodDay}"
+                visible="{app>/showDayPeriod}"
+              />
+              <SegmentedButtonItem
+                key="ytd"
+                text="{i18n>periodYtd}"
+              />
+              <SegmentedButtonItem
+                key="verified"
+                text="{path: 'app>/verifiedMonths', formatter: '.formatter.formatVerifiedPeriodLabel'}"
+              />
+            </items>
+          </SegmentedButton>
+        </VBox>
+
+        <NavContainer
+          id="navContainer"
+          height="100%"
+          class="pbiotNavContainer"
+        >
+          <layoutData>
+            <FlexItemData growFactor="1" baseSize="0%" />
+          </layoutData>
+        </NavContainer>
+      </VBox>
+    </content>
+
+    <footer>
+      <Toolbar class="pbiotBottomBar">
+        <ToggleButton
+          text="{i18n>tabSummary}"
+          icon="sap-icon://grid"
+          pressed="{= ${app>/tab} === 'summary' }"
+          press=".onTabPress($event, 'summary')"
+          class="pbiotBottomTab"
+        />
+        <ToggleButton
+          text="{i18n>tabPyramid}"
+          icon="sap-icon://pipeline-analysis"
+          pressed="{= ${app>/tab} === 'pyramid' }"
+          press=".onTabPress($event, 'pyramid')"
+          class="pbiotBottomTab"
+        />
+        <ToggleButton
+          text="{i18n>tabFifr}"
+          icon="sap-icon://bar-chart"
+          pressed="{= ${app>/tab} === 'fifr' }"
+          press=".onTabPress($event, 'fifr')"
+          class="pbiotBottomTab"
+        />
+        <ToggleButton
+          text="{i18n>tabFeed}"
+          icon="sap-icon://list"
+          pressed="{= ${app>/tab} === 'feed' }"
+          press=".onTabPress($event, 'feed')"
+          class="pbiotBottomTab"
+        />
+      </Toolbar>
+    </footer>
+  </Page>
+</mvc:View>

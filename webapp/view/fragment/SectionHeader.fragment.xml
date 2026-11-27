@@ -1,0 +1,23 @@
+<core:FragmentDefinition
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core"
+>
+  <HBox
+    justifyContent="SpaceBetween"
+    alignItems="Center"
+    class="pbiotSectionHead"
+  >
+    <Title
+      text="{view>/sectionTitle}"
+      level="H3"
+      class="pbiotSectionTitle"
+    />
+    <Button
+      text="{i18n>sectionResetAll}"
+      type="Transparent"
+      visible="{view>/canResetFilter}"
+      press=".onResetSectionFilter"
+      class="pbiotTextLink"
+    />
+  </HBox>
+</core:FragmentDefinition>

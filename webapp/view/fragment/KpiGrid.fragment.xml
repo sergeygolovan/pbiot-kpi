@@ -1,0 +1,43 @@
+<core:FragmentDefinition
+  xmlns="sap.m"
+  xmlns:f="sap.f"
+  xmlns:grid="sap.ui.layout.cssgrid"
+  xmlns:core="sap.ui.core"
+>
+  <f:GridList
+    items="{view>}"
+    class="pbiotKpiGrid"
+    showNoData="false"
+  >
+    <f:customLayout>
+      <grid:GridBoxLayout boxesPerRowConfig="XL2 L2 M2 S2" />
+    </f:customLayout>
+    <f:GridListItem
+      type="{path: 'view>interactive', formatter: '.formatter.formatGridItemType'}"
+      press=".onKpiCardPress"
+      class="pbiotKpiCard"
+    >
+      <f:customData>
+        <core:CustomData
+          key="selected"
+          value="{path: 'view>selected', formatter: '.formatter.formatSelectedFlag'}"
+          writeToDom="true"
+        />
+        <core:CustomData
+          key="variant"
+          value="{path: 'view>variant', formatter: '.formatter.formatCardVariant'}"
+          writeToDom="true"
+        />
+      </f:customData>
+      <VBox class="pbiotKpiCardBody">
+        <Text text="{view>label}" class="pbiotKpiLabel" />
+        <Title text="{view>value}" level="H2" class="pbiotKpiValue" />
+        <Text
+          text="{view>hint}"
+          visible="{= Boolean(${view>hint}) }"
+          class="pbiotStatHint"
+        />
+      </VBox>
+    </f:GridListItem>
+  </f:GridList>
+</core:FragmentDefinition>

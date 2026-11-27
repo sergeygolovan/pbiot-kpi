@@ -1,0 +1,102 @@
+{
+  "company": {
+    "day": {
+      "counts": {
+        "fatal": 0,
+        "severe": 0,
+        "light": 1,
+        "micro": 2,
+        "vpp": 0
+      },
+      "prior": {
+        "fatal": 0,
+        "severe": 0,
+        "light": 0,
+        "micro": 0,
+        "vpp": 0
+      }
+    },
+    "ytd": {
+      "counts": {
+        "fatal": 3,
+        "severe": 9,
+        "light": 63,
+        "micro": 72,
+        "vpp": 30
+      },
+      "prior": {
+        "fatal": 4,
+        "severe": 8,
+        "light": 66,
+        "micro": 74,
+        "vpp": 55
+      }
+    },
+    "verified": {
+      "counts": {
+        "fatal": 2,
+        "severe": 9,
+        "light": 53,
+        "micro": 50,
+        "vpp": 0
+      },
+      "prior": {
+        "fatal": 4,
+        "severe": 8,
+        "light": 56,
+        "micro": 0,
+        "vpp": 0
+      }
+    }
+  },
+  "contractors": {
+    "day": {
+      "counts": {
+        "fatal": 0,
+        "severe": 0,
+        "light": 0,
+        "micro": 2,
+        "vpp": 0
+      },
+      "prior": {
+        "fatal": 0,
+        "severe": 0,
+        "light": 0,
+        "micro": 0,
+        "vpp": 0
+      }
+    },
+    "ytd": {
+      "counts": {
+        "fatal": 2,
+        "severe": 1,
+        "light": 19,
+        "micro": 28,
+        "vpp": 14
+      },
+      "prior": {
+        "fatal": 1,
+        "severe": 1,
+        "light": 20,
+        "micro": 21,
+        "vpp": 10
+      }
+    },
+    "verified": {
+      "counts": {
+        "fatal": 1,
+        "severe": 1,
+        "light": 14,
+        "micro": 0,
+        "vpp": 0
+      },
+      "prior": {
+        "fatal": 1,
+        "severe": 1,
+        "light": 18,
+        "micro": 0,
+        "vpp": 0
+      }
+    }
+  }
+}

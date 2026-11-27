@@ -1,0 +1,36 @@
+<mvc:View
+  controllerName="pbiot.kpi.controller.Feed"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core"
+  height="100%"
+>
+  <Page showHeader="false" enableScrolling="true" class="pbiotContentPage">
+    <content>
+      <VBox class="pbiotPageContent">
+        <core:Fragment
+          fragmentName="pbiot.kpi.view.fragment.OperationalWarning"
+          type="XML"
+        />
+
+        <FlexBox
+          wrap="Wrap"
+          items="{view>/chips}"
+          class="pbiotFeedChipRow"
+        >
+          <ToggleButton
+            text="{view>label}"
+            pressed="{view>pressed}"
+            press=".onFeedChipPress"
+            class="pbiotChip"
+          />
+        </FlexBox>
+
+        <core:Fragment
+          fragmentName="pbiot.kpi.view.fragment.IncidentListSection"
+          type="XML"
+        />
+      </VBox>
+    </content>
+  </Page>
+</mvc:View>

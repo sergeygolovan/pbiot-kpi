@@ -1,0 +1,23 @@
+{
+  "name": "pbiot-kpi",
+  "version": "1.0.0",
+  "description": "Мобильное приложение SAPUI5 «Показатели ПБиОТ»",
+  "private": true,
+  "scripts": {
+    "start": "ui5 serve -o index.html",
+    "build": "npm run generate-types && ui5 build --clean-dest",
+    "build:pages": "npm run build && node scripts/prepare-pages.mjs",
+    "generate-types": "ts-interface-generator",
+    "ts-typecheck": "npm run generate-types && tsc --noEmit",
+    "lint": "ui5lint",
+    "extract-mock": "node scripts/extract-mock-data.mjs"
+  },
+  "devDependencies": {
+    "@sapui5/types": "1.148.13",
+    "@ui5/cli": "^4.1.0",
+    "@ui5/linter": "^1.23.10",
+    "@ui5/ts-interface-generator": "^0.12.0",
+    "typescript": "^5.8.3",
+    "ui5-tooling-transpile": "^3.14.1"
+  }
+}

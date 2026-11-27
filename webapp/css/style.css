@@ -1,0 +1,647 @@
+/* Дизайн-токены прототипа «Показатели ПБиОТ» поверх темы sap_horizon */
+:root {
+  --pbiot-ink: #1a1a1a;
+  --pbiot-muted: #6b6b6b;
+  --pbiot-page-bg: #f2f3f5;
+  --pbiot-navy: #1b3f73;
+  --pbiot-navy-soft: #eaf0f8;
+  --pbiot-card-bg: #ffffff;
+  --pbiot-border: #eceef2;
+  --pbiot-radius: 14px;
+}
+
+html,
+body,
+.pbiotBody,
+.pbiotMount,
+.pbiotMount > .sapUiComponentContainer {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--pbiot-page-bg);
+}
+
+.pbiotShellPage {
+  width: 100%;
+  max-width: 430px;
+  height: 100%;
+  margin: 0 auto;
+  background-color: var(--pbiot-page-bg);
+  box-shadow: 0 0 24px rgba(17, 24, 39, 0.08);
+}
+
+.pbiotShellPage,
+.pbiotShellPage > section,
+.pbiotContentPage,
+.pbiotContentPage > section {
+  background-color: var(--pbiot-page-bg) !important;
+}
+
+.pbiotShellInner {
+  min-height: 0;
+  height: 100%;
+}
+
+.pbiotShellInner > .sapMFlexItem:last-child {
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.pbiotNavContainer {
+  min-height: 0;
+  height: 100%;
+  flex: 1 1 auto;
+  overflow: hidden;
+}
+
+/* Шапка с заголовком и срезами */
+.pbiotHeader {
+  padding: 14px 16px 12px;
+  background: linear-gradient(180deg, #ffffff 0%, #f8f9fb 100%);
+  border-bottom: 1px solid #e8eaee;
+  flex-shrink: 0;
+}
+
+.pbiotHeaderTitle.sapMTitle {
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--pbiot-ink);
+}
+
+.pbiotHeaderMeta.sapMText {
+  margin-top: 4px;
+  font-size: 0.75rem;
+  color: var(--pbiot-muted);
+}
+
+.pbiotSegmentRow {
+  margin-top: 10px;
+}
+
+.pbiotSegmentRow .sapMSegBBtn {
+  height: 2rem;
+}
+
+.pbiotSegmentRow .sapMSegBBtnInner {
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.9rem;
+  border-color: #dde1e8;
+  color: var(--pbiot-ink);
+  background-color: #ffffff;
+  padding: 0 10px;
+}
+
+.pbiotSegmentRow .sapMSegBBtnSel .sapMSegBBtnInner {
+  border-color: var(--pbiot-navy);
+  background-color: var(--pbiot-navy-soft);
+  color: var(--pbiot-navy);
+}
+
+/* Основной контент страниц */
+.pbiotPageContent {
+  padding: 14px 16px 20px;
+}
+
+.pbiotPageKicker.sapMText {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--pbiot-ink);
+}
+
+.pbiotPageCaption.sapMText {
+  margin-top: 4px;
+  margin-bottom: 12px;
+  font-size: 0.8125rem;
+  color: var(--pbiot-muted);
+  line-height: 1.4;
+}
+
+.pbiotOperationalStrip {
+  margin-bottom: 12px;
+  border-radius: 12px;
+}
+
+/* Двухколоночная сетка KPI (sap.f.GridList) */
+.pbiotKpiSection {
+  margin-bottom: 10px;
+}
+
+.pbiotKpiGrid .sapFGL {
+  gap: 8px;
+}
+
+.pbiotKpiCard.sapMLIB {
+  background-color: var(--pbiot-card-bg);
+  border: 1px solid var(--pbiot-border);
+  border-radius: var(--pbiot-radius);
+  box-shadow: none;
+  overflow: hidden;
+}
+
+.pbiotKpiCard[data-selected="true"].sapMLIB {
+  border-color: var(--pbiot-navy);
+  box-shadow: inset 0 0 0 1px var(--pbiot-navy);
+}
+
+.pbiotKpiCardBody {
+  padding: 12px 14px;
+  width: 100%;
+}
+
+.pbiotKpiLabel.sapMText {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--pbiot-muted);
+  line-height: 1.3;
+}
+
+.pbiotKpiValue.sapMTitle {
+  margin-top: 6px;
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--pbiot-ink);
+}
+
+.pbiotKpiCard[data-variant="rate"] .pbiotKpiValue.sapMTitle {
+  font-size: 1.25rem;
+}
+
+.pbiotStatHint.sapMText {
+  margin-top: 4px;
+  font-size: 0.7rem;
+  color: var(--pbiot-muted);
+  line-height: 1.35;
+}
+
+/* Сравнительные и исторические таблицы (sap.m.Table) */
+.pbiotTableCard {
+  background-color: var(--pbiot-card-bg);
+  border: 1px solid var(--pbiot-border);
+  border-radius: var(--pbiot-radius);
+  padding: 4px 0 6px;
+  margin-bottom: 10px;
+  overflow-x: auto;
+}
+
+.pbiotCompareTable .sapMListTblHeaderCell {
+  background-color: transparent;
+  border-bottom: 1px solid var(--pbiot-border);
+  padding: 8px 4px;
+}
+
+.pbiotCompareTable .sapMListTblHeaderCell:first-child {
+  padding-left: 12px;
+}
+
+.pbiotCompareTable .sapMListTblHeaderCell:last-child {
+  padding-right: 12px;
+}
+
+.pbiotTableHeadText.sapMText {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--pbiot-muted);
+  white-space: nowrap;
+}
+
+.pbiotCountRow .sapMListTblCell {
+  padding: 9px 4px;
+  border-bottom: none;
+}
+
+.pbiotCountRow .sapMListTblCell:first-child {
+  padding-left: 12px;
+}
+
+.pbiotCountRow .sapMListTblCell:last-child {
+  padding-right: 12px;
+}
+
+.pbiotCountRow:nth-child(even) {
+  background-color: #f7f8fa;
+}
+
+.pbiotCountRow[data-row-kind="total"] {
+  background-color: var(--pbiot-navy) !important;
+}
+
+.pbiotCountRow[data-row-kind="total"] .sapMText {
+  color: #ffffff;
+}
+
+.pbiotCountRow[data-row-kind="total"] .pbiotCountPrior.sapMText {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.pbiotCountRow[data-selected="true"] {
+  box-shadow: inset 0 0 0 1.5px var(--pbiot-navy);
+}
+
+.pbiotCountRow[data-row-kind="total"][data-selected="true"] {
+  box-shadow: inset 0 0 0 2px #ffffff;
+}
+
+.pbiotCountTitle.sapMText {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--pbiot-ink);
+}
+
+.pbiotCountNow.sapMText {
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--pbiot-ink);
+}
+
+.pbiotCountPrior.sapMText {
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--pbiot-muted);
+}
+
+.pbiotTableNote.sapMText {
+  font-size: 0.7rem;
+  color: var(--pbiot-muted);
+  line-height: 1.35;
+  margin-bottom: 4px;
+}
+
+.pbiotTableNoteSecond.sapMText {
+  margin-bottom: 12px;
+}
+
+/* Карточки инфо, графика и цитат */
+.pbiotInfoCard {
+  background-color: var(--pbiot-card-bg);
+  border: 1px solid var(--pbiot-border);
+  border-radius: var(--pbiot-radius);
+  padding: 14px;
+  margin-bottom: 10px;
+}
+
+.pbiotChartCard {
+  padding-bottom: 8px;
+}
+
+.pbiotInfoCardTitle.sapMTitle {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--pbiot-ink);
+  margin-bottom: 6px;
+}
+
+.pbiotInfoCardText.sapMText {
+  font-size: 0.8125rem;
+  color: var(--pbiot-muted);
+  line-height: 1.45;
+}
+
+.pbiotInfoCardTextSpaced.sapMText {
+  margin-top: 6px;
+}
+
+.pbiotHoursList {
+  gap: 4px;
+}
+
+.pbiotQuoteCard {
+  background-color: var(--pbiot-navy);
+  border-radius: var(--pbiot-radius);
+  padding: 14px;
+  margin-bottom: 12px;
+}
+
+.pbiotQuoteText.sapMText {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #ffffff;
+  line-height: 1.45;
+}
+
+.pbiotQuoteTextSpaced.sapMText {
+  margin-top: 8px;
+}
+
+/* Пирамида Хайнриха (кастомный контрол) */
+.pbiotPyramidCard {
+  background-color: var(--pbiot-card-bg);
+  border: 1px solid var(--pbiot-border);
+  border-radius: var(--pbiot-radius);
+  padding: 14px;
+  margin-bottom: 12px;
+}
+
+.pbiotPyramidTitle {
+  margin: 0 0 12px;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--pbiot-ink);
+}
+
+.pbiotPyramidFigure {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(118px, 0.8fr);
+  gap: 12px;
+  align-items: stretch;
+}
+
+.pbiotPyramidSvg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.pbiotPyramidSvg text {
+  font-family: "72", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  pointer-events: none;
+}
+
+.pbiotPyramidTierGroup {
+  cursor: pointer;
+}
+
+.pbiotPyramidLegend {
+  list-style: none;
+  margin: 0;
+  padding: 4px 0;
+  display: grid;
+  grid-template-rows: repeat(4, 1fr);
+  align-items: center;
+}
+
+.pbiotPyramidLegendItem {
+  display: flex;
+  align-items: center;
+}
+
+.pbiotPyramidLegendBtn,
+.pbiotPyramidLegendStatic {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  padding: 4px 6px;
+  font: inherit;
+  color: var(--pbiot-ink);
+  text-align: left;
+}
+
+.pbiotPyramidLegendBtn {
+  cursor: pointer;
+}
+
+.pbiotPyramidLegendBtnSelected {
+  border-color: var(--pbiot-navy);
+  background-color: var(--pbiot-navy-soft);
+}
+
+.pbiotCategoryDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.pbiotPyramidLegendText {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.pbiotPyramidLegendLabel {
+  font-size: 0.72rem;
+  color: var(--pbiot-muted);
+}
+
+.pbiotPyramidLegendValue {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--pbiot-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Шапка секции и список происшествий */
+.pbiotSectionHead {
+  margin: 6px 0 8px;
+}
+
+.pbiotSectionTitle.sapMTitle {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--pbiot-ink);
+}
+
+.pbiotTextLink .sapMBtnInner {
+  color: var(--pbiot-navy);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.pbiotIncidentList .sapMListUl {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pbiotIncidentRow.sapMLIB {
+  background-color: var(--pbiot-card-bg);
+  border: 1px solid var(--pbiot-border);
+  border-radius: 12px;
+  padding: 6px 10px 6px 12px;
+}
+
+.pbiotIncidentRowInner {
+  width: 100%;
+  gap: 10px;
+}
+
+.pbiotIncidentDot {
+  flex-shrink: 0;
+}
+
+.pbiotIncidentText {
+  flex: 1;
+  min-width: 0;
+}
+
+.pbiotIncidentTitle.sapMText {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--pbiot-ink);
+  line-height: 1.3;
+}
+
+.pbiotIncidentSubtitle.sapMText {
+  margin-top: 2px;
+  font-size: 0.75rem;
+  color: var(--pbiot-muted);
+}
+
+.pbiotEmptyCard {
+  background-color: var(--pbiot-card-bg);
+  border: 1px solid var(--pbiot-border);
+  border-radius: var(--pbiot-radius);
+  padding: 16px;
+  margin-bottom: 10px;
+}
+
+/* Чипы фильтрации в «Ленте» */
+.pbiotFeedChipRow {
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.pbiotChip.sapMBtn {
+  height: auto;
+  padding: 0;
+}
+
+.pbiotChip .sapMBtnInner {
+  border-radius: 999px;
+  border: 1px solid #dde1e8;
+  background-color: #ffffff;
+  color: var(--pbiot-ink);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0 10px;
+  min-height: 2rem;
+}
+
+.pbiotChip .sapMToggleBtnPressed.sapMBtnInner {
+  border-color: var(--pbiot-navy) !important;
+  background-color: var(--pbiot-navy-soft) !important;
+  color: var(--pbiot-navy) !important;
+}
+
+/* Нижняя панель навигации */
+.pbiotShellPage > footer.sapMPageFooter {
+  height: auto;
+  background-color: #ffffff;
+  border-top: 1px solid #e8eaee;
+  box-shadow: none;
+}
+
+.pbiotBottomBar.sapMTB {
+  height: 3.5rem;
+  padding: 4px;
+  background-color: #ffffff;
+  border: none;
+  display: grid !important;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.pbiotBottomTab.sapMBtn {
+  height: 3rem;
+  padding: 0;
+  width: 100%;
+}
+
+.pbiotBottomTab .sapMBtnInner {
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  height: 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  color: var(--pbiot-muted);
+}
+
+.pbiotBottomTab .sapMBtnIcon {
+  font-size: 1rem;
+  line-height: 1.1;
+  width: auto;
+  color: var(--pbiot-muted) !important;
+  margin: 0 !important;
+}
+
+.pbiotBottomTab .sapMBtnContent {
+  font-size: 0.65rem;
+  line-height: 1.1;
+  padding: 0 !important;
+  color: var(--pbiot-muted) !important;
+}
+
+.pbiotBottomTab .sapMToggleBtnPressed.sapMBtnInner,
+.pbiotBottomTab .sapMToggleBtnPressed .sapMBtnIcon,
+.pbiotBottomTab .sapMToggleBtnPressed .sapMBtnContent {
+  color: var(--pbiot-navy) !important;
+  font-weight: 700;
+}
+
+/* Нижние модальные шторки */
+.pbiotBottomSheet.sapMDialog {
+  width: 100%;
+  max-width: 430px;
+  border-radius: 16px 16px 0 0;
+  overflow: hidden;
+}
+
+.pbiotSheetBar.sapMBar {
+  background-color: #ffffff;
+  box-shadow: inset 0 -1px 0 var(--pbiot-border);
+}
+
+.pbiotSheetTitle.sapMTitle {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--pbiot-ink);
+}
+
+.pbiotSheetKubId.sapMText {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--pbiot-navy);
+}
+
+.pbiotSheetBody {
+  padding: 16px;
+}
+
+.pbiotSheetKicker.sapMText {
+  font-size: 0.75rem;
+  color: var(--pbiot-muted);
+  margin-bottom: 8px;
+}
+
+.pbiotSheetHeadline.sapMTitle {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--pbiot-ink);
+  margin-bottom: 10px;
+}
+
+.pbiotSheetDetail.sapMText {
+  font-size: 0.875rem;
+  color: var(--pbiot-muted);
+  line-height: 1.45;
+  margin-bottom: 14px;
+}
+
+.pbiotPrimaryBtn .sapMBtnInner.sapMBtnEmphasized {
+  background-color: var(--pbiot-navy);
+  border-color: var(--pbiot-navy);
+  border-radius: 12px;
+  height: 2.75rem;
+  font-weight: 700;
+}
+
+.pbiotPrimaryBtn .sapMBtnInner.sapMBtnEmphasized:hover {
+  background-color: #15315b;
+  border-color: #15315b;
+}
+
+.pbiotVizFrame {
+  display: block;
+}

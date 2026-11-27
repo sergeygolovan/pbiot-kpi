@@ -1,0 +1,64 @@
+<core:FragmentDefinition
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core"
+>
+  <Dialog
+    id="incidentSheetDialog"
+    verticalScrolling="true"
+    horizontalScrolling="false"
+    class="pbiotBottomSheet"
+  >
+    <customHeader>
+      <Bar class="pbiotSheetBar">
+        <contentLeft>
+          <Button
+            text="{i18n>sheetClose}"
+            type="Transparent"
+            press=".onCloseIncidentSheet"
+            class="pbiotTextLink"
+          />
+        </contentLeft>
+        <contentMiddle>
+          <Title
+            text="{incident>/severityTitle}"
+            level="H2"
+            class="pbiotSheetTitle"
+          />
+        </contentMiddle>
+        <contentRight>
+          <Text text="{incident>/kubId}" class="pbiotSheetKubId" />
+        </contentRight>
+      </Bar>
+    </customHeader>
+    <content>
+      <VBox class="pbiotSheetBody">
+        <Text text="{incident>/metaLine}" class="pbiotSheetKicker" />
+        <Title text="{incident>/title}" level="H3" class="pbiotSheetHeadline" />
+        <Text text="{incident>/description}" class="pbiotSheetDetail" />
+
+        <VBox class="pbiotInfoCard">
+          <Title text="{i18n>sheetOrgTitle}" level="H3" class="pbiotInfoCardTitle" />
+          <Text text="{incident>/org}" class="pbiotInfoCardText" />
+          <Text
+            visible="{incident>/hasContractor}"
+            text="{= 'Подрядчик: ' + ${incident>/contractor} }"
+            class="pbiotInfoCardText pbiotInfoCardTextSpaced"
+          />
+        </VBox>
+
+        <VBox class="pbiotInfoCard">
+          <Title text="{i18n>sheetPlaceTitle}" level="H3" class="pbiotInfoCardTitle" />
+          <Text text="{incident>/place}" class="pbiotInfoCardText" />
+        </VBox>
+
+        <Button
+          text="{incident>/actionButtonText}"
+          type="Emphasized"
+          width="100%"
+          press=".onOpenKubExternal"
+          class="pbiotPrimaryBtn"
+        />
+      </VBox>
+    </content>
+  </Dialog>
+</core:FragmentDefinition>

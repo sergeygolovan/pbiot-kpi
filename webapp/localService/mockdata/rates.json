@@ -1,0 +1,107 @@
+{
+  "company": {
+    "current": {
+      "fifr": 0.03,
+      "ltifr": 0.92
+    },
+    "prior": {
+      "fifr": 0.06,
+      "ltifr": 0.97
+    },
+    "yearly": [
+      {
+        "year": 2020,
+        "fatal": 9,
+        "severe": 5,
+        "light": 17,
+        "fifr": 0.085,
+        "ltifr": 0.21
+      },
+      {
+        "year": 2021,
+        "fatal": 11,
+        "severe": 10,
+        "light": 32,
+        "fifr": 0.1,
+        "ltifr": 0.38
+      },
+      {
+        "year": 2022,
+        "fatal": 4,
+        "severe": 13,
+        "light": 54,
+        "fifr": 0.034,
+        "ltifr": 0.58
+      },
+      {
+        "year": 2023,
+        "fatal": 5,
+        "severe": 15,
+        "light": 63,
+        "fifr": 0.042,
+        "ltifr": 0.65
+      },
+      {
+        "year": 2024,
+        "fatal": 3,
+        "severe": 12,
+        "light": 63,
+        "fifr": 0.025,
+        "ltifr": 0.64
+      },
+      {
+        "year": 2025,
+        "fatal": 5,
+        "severe": 12,
+        "light": 102,
+        "fifr": 0.044,
+        "ltifr": 0.99
+      }
+    ],
+    "hours": []
+  },
+  "contractors": {
+    "current": {
+      "fifr": 0.042,
+      "ltifr": 0.63,
+      "hoursMln": 23
+    },
+    "prior": {
+      "fifr": 0.034,
+      "ltifr": 0.65,
+      "hoursMln": 29
+    },
+    "yearly": [
+      {
+        "year": 2024,
+        "fatal": 1,
+        "severe": 6,
+        "light": 24,
+        "fifr": 0.017,
+        "ltifr": 0.52
+      },
+      {
+        "year": 2025,
+        "fatal": 1,
+        "severe": 1,
+        "light": 27,
+        "fifr": 0.02,
+        "ltifr": 0.56
+      }
+    ],
+    "hours": [
+      {
+        "year": 2024,
+        "hoursMln": 35
+      },
+      {
+        "year": 2025,
+        "hoursMln": 29
+      },
+      {
+        "year": 2026,
+        "hoursMln": 23
+      }
+    ]
+  }
+}

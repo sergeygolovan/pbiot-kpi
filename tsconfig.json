@@ -1,0 +1,26 @@
+{
+  "compilerOptions": {
+    "target": "es2023",
+    "module": "es2022",
+    "moduleResolution": "bundler",
+    "skipLibCheck": true,
+    "allowJs": false,
+    "strict": true,
+    "strictPropertyInitialization": false,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "rootDir": "./webapp",
+    "outDir": "./dist",
+    "types": [
+      "@sapui5/types"
+    ],
+    "paths": {
+      "pbiot/kpi/*": [
+        "./webapp/*"
+      ]
+    }
+  },
+  "include": [
+    "./webapp/**/*"
+  ]
+}

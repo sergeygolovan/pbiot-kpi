@@ -1,0 +1,49 @@
+<core:FragmentDefinition
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core"
+>
+  <VBox class="pbiotIncidentSection">
+    <IllustratedMessage
+      visible="{= !${view>/incidents/hasItems} }"
+      illustrationType="sapIllus-NoData"
+      illustrationSize="ExtraSmall"
+      title=""
+      description="{view>/incidents/emptyText}"
+      class="pbiotEmptyCard"
+    />
+
+    <List
+      visible="{view>/incidents/hasItems}"
+      items="{view>/incidents/items}"
+      showSeparators="None"
+      class="pbiotIncidentList"
+    >
+      <CustomListItem
+        type="Navigation"
+        press=".onIncidentItemPress"
+        class="pbiotIncidentRow"
+      >
+        <HBox alignItems="Center" class="pbiotIncidentRowInner">
+          <core:Icon
+            src="sap-icon://circle-task-2"
+            color="{view>severityColor}"
+            size="0.65rem"
+            class="pbiotIncidentDot"
+          />
+          <VBox class="pbiotIncidentText">
+            <Text text="{view>title}" class="pbiotIncidentTitle" />
+            <Text text="{view>subtitle}" class="pbiotIncidentSubtitle" />
+          </VBox>
+        </HBox>
+      </CustomListItem>
+    </List>
+
+    <VBox
+      visible="{view>/incidents/showMoreInKub}"
+      class="pbiotInfoCard"
+    >
+      <Title text="{i18n>moreInKubTitle}" level="H3" class="pbiotInfoCardTitle" />
+      <Text text="{view>/incidents/moreInKubText}" class="pbiotInfoCardText" />
+    </VBox>
+  </VBox>
+</core:FragmentDefinition>

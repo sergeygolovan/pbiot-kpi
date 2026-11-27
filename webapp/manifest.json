@@ -1,0 +1,147 @@
+{
+  "_version": "2.0.0",
+  "sap.app": {
+    "id": "pbiot.kpi",
+    "type": "application",
+    "i18n": {
+      "bundleUrl": "i18n/i18n.properties",
+      "supportedLocales": [""],
+      "fallbackLocale": ""
+    },
+    "applicationVersion": {
+      "version": "1.0.0"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}"
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "rootView": {
+      "viewName": "pbiot.kpi.view.App",
+      "type": "XML",
+      "id": "app"
+    },
+    "dependencies": {
+      "minUI5Version": "1.148.0",
+      "libs": {
+        "sap.ui.core": {},
+        "sap.m": {},
+        "sap.f": {},
+        "sap.ui.layout": {},
+        "sap.viz": {}
+      }
+    },
+    "contentDensities": {
+      "compact": false,
+      "cozy": true
+    },
+    "config": {
+      "kubBaseUrl": ""
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "pbiot.kpi.i18n.i18n",
+          "supportedLocales": [""],
+          "fallbackLocale": ""
+        }
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "type": "View",
+        "viewType": "XML",
+        "path": "pbiot.kpi.view",
+        "controlId": "navContainer",
+        "controlAggregation": "pages",
+        "transition": "show"
+      },
+      "routes": [
+        {
+          "name": "default",
+          "pattern": "",
+          "target": []
+        },
+        {
+          "name": "summary",
+          "pattern": "summary/{audience}/{period}",
+          "target": "summary"
+        },
+        {
+          "name": "summaryIncident",
+          "pattern": "summary/{audience}/{period}/incident/{incidentId}",
+          "target": "summary"
+        },
+        {
+          "name": "pyramid",
+          "pattern": "pyramid/{audience}/{period}",
+          "target": "pyramid"
+        },
+        {
+          "name": "pyramidIncident",
+          "pattern": "pyramid/{audience}/{period}/incident/{incidentId}",
+          "target": "pyramid"
+        },
+        {
+          "name": "fifr",
+          "pattern": "fifr/{audience}",
+          "target": "fifr"
+        },
+        {
+          "name": "fifrIncident",
+          "pattern": "fifr/{audience}/incident/{incidentId}",
+          "target": "fifr"
+        },
+        {
+          "name": "feed",
+          "pattern": "feed/{audience}/{period}",
+          "target": "feed"
+        },
+        {
+          "name": "feedFiltered",
+          "pattern": "feed/{audience}/{period}/{filter}",
+          "target": "feed"
+        },
+        {
+          "name": "feedIncident",
+          "pattern": "feed/{audience}/{period}/{filter}/incident/{incidentId}",
+          "target": "feed"
+        }
+      ],
+      "targets": {
+        "summary": {
+          "id": "summaryView",
+          "name": "Summary"
+        },
+        "pyramid": {
+          "id": "pyramidView",
+          "name": "Pyramid"
+        },
+        "fifr": {
+          "id": "fifrView",
+          "name": "Fifr"
+        },
+        "feed": {
+          "id": "feedView",
+          "name": "Feed"
+        }
+      }
+    }
+  }
+}
