@@ -3,9 +3,7 @@
   "sap.app": {
     "id": "pbiot.kpi",
     "type": "application",
-    "i18n": {
-      "bundleUrl": "i18n/i18n.properties"
-    },
+    "i18n": "i18n/i18n.properties",
     "applicationVersion": {
       "version": "1.0.0"
     },
@@ -64,6 +62,7 @@
         "type": "View",
         "viewType": "XML",
         "path": "pbiot.kpi.view",
+        "viewPath": "pbiot.kpi.view",
         "controlId": "navContainer",
         "controlAggregation": "pages",
         "transition": "show"
@@ -123,19 +122,27 @@
       "targets": {
         "summary": {
           "id": "summaryView",
-          "name": "Summary"
+          "viewId": "summaryView",
+          "name": "Summary",
+          "viewName": "Summary"
         },
         "pyramid": {
           "id": "pyramidView",
-          "name": "Pyramid"
+          "viewId": "pyramidView",
+          "name": "Pyramid",
+          "viewName": "Pyramid"
         },
         "fifr": {
           "id": "fifrView",
-          "name": "Fifr"
+          "viewId": "fifrView",
+          "name": "Fifr",
+          "viewName": "Fifr"
         },
         "feed": {
           "id": "feedView",
-          "name": "Feed"
+          "viewId": "feedView",
+          "name": "Feed",
+          "viewName": "Feed"
         }
       }
     }
