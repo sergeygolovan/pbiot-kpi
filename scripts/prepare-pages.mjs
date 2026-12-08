@@ -13,5 +13,8 @@ if (!html.includes(localBootstrap)) {
 	throw new Error("В dist/index.html не найден локальный загрузчик SAPUI5.");
 }
 
-writeFileSync(indexPath, html.replace(localBootstrap, `src="${bootstrapSrc}"`));
+const pagesHtml = html
+	.replace(localBootstrap, `src="${bootstrapSrc}"`)
+	.replace('data-sap-ui-theme="sap_fiori_3"', 'data-sap-ui-theme="sap_horizon"');
+writeFileSync(indexPath, pagesHtml);
 writeFileSync(join(root, "dist", ".nojekyll"), "");

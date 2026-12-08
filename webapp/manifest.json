@@ -4,9 +4,7 @@
     "id": "pbiot.kpi",
     "type": "application",
     "i18n": {
-      "bundleUrl": "i18n/i18n.properties",
-      "supportedLocales": [""],
-      "fallbackLocale": ""
+      "bundleUrl": "i18n/i18n.properties"
     },
     "applicationVersion": {
       "version": "1.0.0"
@@ -29,7 +27,7 @@
       "id": "app"
     },
     "dependencies": {
-      "minUI5Version": "1.148.0",
+      "minUI5Version": "1.71.0",
       "libs": {
         "sap.ui.core": {},
         "sap.m": {},
@@ -49,9 +47,7 @@
       "i18n": {
         "type": "sap.ui.model.resource.ResourceModel",
         "settings": {
-          "bundleName": "pbiot.kpi.i18n.i18n",
-          "supportedLocales": [""],
-          "fallbackLocale": ""
+          "bundleName": "pbiot.kpi.i18n.i18n"
         }
       }
     },

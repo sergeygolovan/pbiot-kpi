@@ -131,9 +131,9 @@ export default class Summary extends BaseController {
     }
 
     if (!this.rateChartDialog) {
-      this.rateChartDialog = (await this.loadFragment({
-        name: "pbiot.kpi.view.fragment.RateChartSheet"
-      })) as Dialog;
+      this.rateChartDialog = (await this.loadXmlFragment(
+        "pbiot.kpi.view.fragment.RateChartSheet"
+      )) as Dialog;
       this.rateChartDialog.setModel(this.rateChartModel, "chart");
     }
 

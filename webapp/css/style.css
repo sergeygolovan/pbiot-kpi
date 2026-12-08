@@ -1,4 +1,4 @@
-/* Дизайн-токены прототипа «Показатели ПБиОТ» поверх темы sap_horizon */
+/* Дизайн-токены прототипа «Показатели ПБиОТ» */
 :root {
   --pbiot-ink: #1a1a1a;
   --pbiot-muted: #6b6b6b;
@@ -492,6 +492,12 @@ body,
   border-radius: var(--pbiot-radius);
   padding: 16px;
   margin-bottom: 10px;
+}
+
+.pbiotEmptyText.sapMText {
+  color: var(--pbiot-muted);
+  font-size: 0.8125rem;
+  text-align: center;
 }
 
 /* Чипы фильтрации в «Ленте» */

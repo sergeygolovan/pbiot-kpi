@@ -57,9 +57,24 @@ export default class Component extends UIComponent {
       appModel.setProperty("/verifiedMonths", meta.verifiedMonths);
     });
 
-    void this.rootControlLoaded().then(() => {
+    this.startRouter();
+  }
+
+  /**
+   * rootControlLoaded есть с 1.90. На SAPUI5 1.71 корень создаётся синхронно внутри super.init().
+   */
+  private startRouter(): void {
+    const start = (): void => {
       this.getRouter().initialize();
-    });
+    };
+    const component = this as UIComponent & {
+      rootControlLoaded?: () => Promise<unknown>;
+    };
+    if (typeof component.rootControlLoaded === "function") {
+      void component.rootControlLoaded().then(start);
+      return;
+    }
+    start();
   }
 
   public getKpiService(): IKpiService {

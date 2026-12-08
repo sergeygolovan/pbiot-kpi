@@ -3,14 +3,12 @@
   xmlns:core="sap.ui.core"
 >
   <VBox class="pbiotIncidentSection">
-    <IllustratedMessage
+    <VBox
       visible="{= !${view>/incidents/hasItems} }"
-      illustrationType="sapIllus-NoData"
-      illustrationSize="ExtraSmall"
-      title=""
-      description="{view>/incidents/emptyText}"
       class="pbiotEmptyCard"
-    />
+    >
+      <Text text="{view>/incidents/emptyText}" class="pbiotEmptyText" />
+    </VBox>
 
     <List
       visible="{view>/incidents/hasItems}"

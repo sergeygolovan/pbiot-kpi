@@ -1,4 +1,6 @@
 import Controller from "sap/ui/core/mvc/Controller";
+import Fragment from "sap/ui/core/Fragment";
+import type Control from "sap/ui/core/Control";
 import type Router from "sap/m/routing/Router";
 import JSONModel from "sap/ui/model/json/JSONModel";
 import type ResourceModel from "sap/ui/model/resource/ResourceModel";
@@ -64,6 +66,31 @@ export default abstract class BaseController extends Controller {
   protected async getResourceBundle(): Promise<ResourceBundle> {
     const i18nModel = this.getAppComponent().getModel("i18n") as ResourceModel;
     return await i18nModel.getResourceBundle();
+  }
+
+  /**
+   * Fragment.load есть с 1.58. Controller.loadFragment появился только в 1.93.
+   */
+  protected async loadXmlFragment(fragmentName: string): Promise<Control> {
+    const view = this.getView();
+    if (!view) {
+      throw new Error("Представление ещё не создано");
+    }
+    const content = await Fragment.load({
+      id: view.getId(),
+      name: fragmentName,
+      type: "XML",
+      controller: this
+    });
+    const controls = Array.isArray(content) ? content : [content];
+    controls.forEach((control) => {
+      view.addDependent(control);
+    });
+    const root = controls[0];
+    if (!root) {
+      throw new Error("Фрагмент не содержит контролов");
+    }
+    return root;
   }
 
   protected updateShellState(patch: Partial<AppStateData>): void {
@@ -194,9 +221,9 @@ export default abstract class BaseController extends Controller {
     }
 
     if (!this.incidentDialog) {
-      this.incidentDialog = (await this.loadFragment({
-        name: "pbiot.kpi.view.fragment.IncidentSheet"
-      })) as Dialog;
+      this.incidentDialog = (await this.loadXmlFragment(
+        "pbiot.kpi.view.fragment.IncidentSheet"
+      )) as Dialog;
       this.incidentDialog.setModel(this.incidentDialogModel, "incident");
     }
 
